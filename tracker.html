@@ -1,134 +1,488 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alla Vamsikrishna — Application Tracker</title>
+<meta name="description" content="Job application tracker for Alla Vamsikrishna: 50 applications, 45 in process, 5 closed.">
 <style>
-*{box-sizing:border-box}html{font-size:16px}body{margin:0;background:#f6f7f9;color:#17202a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
-.wrap{max-width:920px;margin:0 auto;padding:32px 20px 64px}
-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
-h1{font-size:1.5rem;margin:0;font-weight:650;letter-spacing:-.01em}.subtitle{color:#5b6672;margin:4px 0 0}.snapshot{color:#5b6672;font-size:.9rem;margin:2px 0 0}
-.btn{background:#fff;border:1px solid #c9d1d9;color:#17202a;border-radius:8px;padding:8px 16px;font:inherit;font-size:.95rem;cursor:pointer;flex:none}.btn:hover{border-color:#2563eb;color:#2563eb}
-:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
-.stat,.card,.attention{background:#fff;border:1px solid #e3e6ea;border-radius:12px}
-.stat{padding:18px 20px}.stat .n{font-size:2rem;font-weight:650;line-height:1.1}.stat .l{color:#5b6672;font-size:.9rem;margin-top:2px}
-.attention{border-left:4px solid #d97706;padding:16px 20px;margin-bottom:24px}.attention h2{font-size:1rem;margin:0 0 6px}.attention ul{margin:0;padding-left:20px;color:#374151}.attention li{margin:3px 0}
-.toolbar{position:sticky;top:0;background:#f6f7f9;padding:12px 0;z-index:10;border-bottom:1px solid #e3e6ea;margin-bottom:8px}
-.tabs{display:flex;gap:6px;flex-wrap:nowrap;width:100%;box-sizing:border-box;margin-bottom:4px}
-.tabs{display:flex;gap:6px;flex-wrap:nowrap;width:100%;box-sizing:border-box;margin-bottom:4px}.tab{flex:1 1 0;min-width:0;box-sizing:border-box;padding:8px 2px;font:inherit;font-size:13px;letter-spacing:-.2px;white-space:nowrap;text-align:center;overflow:hidden;background:#fff;border:1px solid #c9d1d9;border-radius:999px;color:#374151;cursor:pointer}.tab:nth-child(2){flex-grow:1.5}.tab:nth-child(3){flex-grow:1.3}.tab:hover{border-color:#2563eb;color:#2563eb}.tab[aria-selected="true"]{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:600}
- 
- 
-.count{color:#5b6672;font-size:.9rem;margin:10px 0 0}
-section{margin-top:28px}section h2{font-size:1.2rem;margin:0 0 4px}section .desc{color:#5b6672;font-size:.92rem;margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.card{padding:18px}.card h3{margin:0;font-size:1.05rem;font-weight:650}.role{color:#374151;margin:3px 0 12px}
-.meta{margin:0;font-size:.92rem}.meta div{display:flex;gap:8px;margin:4px 0}.meta dt{color:#5b6672;font-weight:600;min-width:92px}.meta dd{margin:0;color:#374151}
-.email{font-size:.92rem;color:#374151;margin:10px 0 0}.email b{color:#5b6672;font-weight:600}
-.stage-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
-.chip{font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px;border:1px solid}
-.chip.received{color:#1d4ed8;background:#eff6ff;border-color:#bfdbfe}.chip.review{color:#0f766e;background:#f0fdfa;border-color:#99f6e4}
-.chip.assessment{color:#92400e;background:#fffbeb;border-color:#fde68a}.chip.test{color:#6d28d9;background:#f5f3ff;border-color:#ddd6fe}
-.chip.closed{color:#991b1b;background:#fef2f2;border-color:#fecaca}.pct{color:#5b6672;font-size:.85rem}
-.bar{background:#eef0f3;border-radius:999px;height:6px;margin-top:10px;overflow:hidden}.fill{height:100%;border-radius:999px}
-.fill.received{background:#2563eb}.fill.review{background:#0d9488}.fill.assessment{background:#d97706}.fill.test{background:#7c3aed}.fill.closed{background:#dc2626}
-.empty{color:#5b6672;background:#fff;border:1px dashed #c9d1d9;border-radius:12px;padding:24px;text-align:center}
-footer{color:#5b6672;font-size:.88rem;margin-top:40px;border-top:1px solid #e3e6ea;padding-top:16px}
-@media(max-width:640px){.stats{grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:14px}.stat .n{font-size:1.5rem}.wrap{padding:24px 16px 48px}header{flex-direction:column}}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f9;color:#334155;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 48px}
+header h1{margin:0 0 4px;font-size:26px;color:#16283f;letter-spacing:-.01em}
+.sub{margin:0;color:#64748b;font-size:14px}
+.stats{display:flex;gap:12px;margin:20px 0 16px}
+.stat{flex:1;background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:26px;color:#16283f;line-height:1.1}
+.stat span{font-size:13px;color:#64748b}
+.filters{display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 16px}
+.filters button{flex:1 1 0;white-space:nowrap;appearance:none;border:1px solid #dfe3ea;background:#fff;color:#334155;border-radius:999px;padding:8px 4px;font-size:13px;font-family:inherit;cursor:pointer}
+.filters button[aria-pressed="true"]{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:600}
+.filters button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+ul.cards{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.card{background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:16px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card h2{margin:0;font-size:17px;color:#16283f}
+.chip{flex:none;font-size:12px;font-weight:600;color:#2563eb;border:1px solid #bfd3f7;background:#eff4fe;border-radius:999px;padding:2px 9px}
+.is-closed .chip{color:#64748b;border-color:#dfe3ea;background:#f6f7f9}
+.role{margin:2px 0 6px;font-size:15px;color:#16283f}
+.meta{margin:0 0 8px;font-size:13px;color:#64748b}
+.line{margin:0 0 4px;font-size:14px}
+.label{font-weight:600;color:#16283f}
+.bar{height:6px;background:#e8ecf2;border-radius:999px;margin-top:10px;overflow:hidden}
+.bar span{display:block;height:100%;background:#2563eb;border-radius:999px}
+.is-closed .bar span{background:#94a3b8}
+.empty{display:none;background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:20px;text-align:center;color:#64748b}
+footer{margin-top:24px;font-size:13px;color:#64748b}
+@media (max-width:480px){
+ .wrap{padding:20px 12px 40px}
+ header h1{font-size:22px}
+ .filters button{font-size:12.5px;padding:8px 2px}
+ .stat{padding:12px}
+ .stat b{font-size:22px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 <header>
-<div><h1>Alla Vamsikrishna</h1><p class="subtitle">Application Tracker</p><p class="snapshot">Snapshot: 28 December 2026 · Last email check: 28 Dec 2026, 17:45 IST (personal and college accounts)</p></div>
-<button class="btn" type="button" onclick="location.reload()">Refresh</button>
+<h1>Alla Vamsikrishna — Application Tracker</h1>
+<p class="sub">Snapshot: 28 December 2026 · Last email check: 28 Dec 2026, 17:45 IST (personal and college accounts)</p>
 </header>
-<div class="stats" aria-label="Summary">
-<div class="stat"><div class="n">50</div><div class="l">Total applications</div></div>
-<div class="stat"><div class="n">45</div><div class="l">In process</div></div>
-<div class="stat"><div class="n">5</div><div class="l">Closed</div></div>
-</div>
-<div class="attention"><h2>Needs attention</h2><ul>
-<li><strong>Citi Plum Profile:</strong> personality test deadline <strong>7 January 2027</strong> — allow about 30 minutes.</li>
-<li><strong>Mercedes-Benz Malaysia (Intern IT):</strong> email verification pending.</li>
-</ul></div>
-<div class="toolbar">
-<div class="tabs" role="tablist" aria-label="Filter by type">
-<button class="tab" role="tab" aria-selected="true" data-filter="all" type="button">All (50)</button>
-<button class="tab" role="tab" aria-selected="false" data-filter="internship" type="button">Internships (18)</button>
-<button class="tab" role="tab" aria-selected="false" data-filter="fulltime" type="button">Full-time (27)</button>
-<button class="tab" role="tab" aria-selected="false" data-filter="closed" type="button">Closed (5)</button>
-</div>
- 
-<p class="count" id="count" aria-live="polite"></p>
-</div>
-<div class="grid" id="grid" style="margin-top:20px"></div>
- 
- 
-<p class="empty" id="empty" hidden>No applications in this section.</p>
-<footer>Alla Vamsikrishna · Application Tracker · Updated 28 December 2026</footer>
-</div>
+<section class="stats" aria-label="Totals">
+<div class="stat"><b>50</b><span>Total applications</span></div>
+<div class="stat"><b>45</b><span>In process</span></div>
+<div class="stat"><b>5</b><span>Closed</span></div>
+</section>
+<nav class="filters" aria-label="Filter applications">
+<button type="button" data-filter="all" aria-pressed="true">All (50)</button>
+<button type="button" data-filter="intern" aria-pressed="false">Internships (18)</button>
+<button type="button" data-filter="fulltime" aria-pressed="false">Full-time (27)</button>
+<button type="button" data-filter="closed" aria-pressed="false">Closed (5)</button>
+</nav>
+<ul class="cards" id="cards">
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>Cigna / Evernorth</h2><span class="chip">Internship</span></div>
+<p class="role">HIH Co-Op/Intern</p>
+<p class="meta">Applied 28 Dec 2026 · Hyderabad · Req 26015537</p>
+<p class="line"><span class="label">Email update</span> Application Received 28 Dec evening</p>
+<p class="line"><span class="label">Stage</span> Submitted · Jan–Jun 2027</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted · Jan–Jun 2027" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><span style="width:35%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>HCLTech</h2><span class="chip">Full-time</span></div>
+<p class="role">Engineer, IT Security</p>
+<p class="meta">Applied 28 Dec 2026 · Bengaluru · Req 109847</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail not received at 28 Dec, 11:29 IST check</p>
+<p class="line"><span class="label">Stage</span> New Application</p>
+<div class="bar" role="progressbar" aria-label="Progress: New Application" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>Pramana (Evident Scientific)</h2><span class="chip">Internship</span></div>
+<p class="role">Intern - Software</p>
+<p class="meta">Applied 27 Dec 2026 · Bengaluru · Req 14191</p>
+<p class="line"><span class="label">Email update</span> No confirmation mail yet in tracker</p>
+<p class="line"><span class="label">Stage</span> Submitted on official portal</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted on official portal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Adobe</h2><span class="chip">Full-time</span></div>
+<p class="role">2027 University Graduate Software Engineer</p>
+<p class="meta">Applied 26 Dec 2026 · USA · Req R172083</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 26 Dec, 21:03 IST</p>
+<p class="line"><span class="label">Stage</span> Submitted · candidate C7702882</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted · candidate C7702882" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>Carousell Group / Cho Tot</h2><span class="chip">Internship</span></div>
+<p class="role">Fullstack Engineer Intern</p>
+<p class="meta">Applied 26 Dec 2026 · Vietnam</p>
+<p class="line"><span class="label">Email update</span> Application email sent with CV; no reply yet</p>
+<p class="line"><span class="label">Stage</span> Submitted by email</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted by email" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Cisco</h2><span class="chip">Full-time</span></div>
+<p class="role">Software Engineer (004), Webex Developer Platform</p>
+<p class="meta">Applied 26 Dec 2026 · Bengaluru hybrid · Req 2034667-1</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail not received as of 28 Dec checks</p>
+<p class="line"><span class="label">Stage</span> Application Received</p>
+<div class="bar" role="progressbar" aria-label="Progress: Application Received" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><span style="width:35%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Cisco</h2><span class="chip">Full-time</span></div>
+<p class="role">Software Engineer</p>
+<p class="meta">Applied 26 Dec 2026 · Bengaluru · Req 2031618-2</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail not received as of 28 Dec checks</p>
+<p class="line"><span class="label">Stage</span> Application Received</p>
+<div class="bar" role="progressbar" aria-label="Progress: Application Received" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><span style="width:35%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>Cloudflare</h2><span class="chip">Internship</span></div>
+<p class="role">Software Engineer Intern (2027)</p>
+<p class="meta">Applied 26 Dec 2026 · Austin, TX · Req 8199958</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 26 Dec, 21:45 IST</p>
+<p class="line"><span class="label">Stage</span> Submitted · Winter/Spring Jan–May 2027</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted · Winter/Spring Jan–May 2027" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Databricks</h2><span class="chip">Full-time</span></div>
+<p class="role">Software Engineer New Grad (2027 Start)</p>
+<p class="meta">Applied 26 Dec 2026 · London · Req P-1609</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 26 Dec, 21:09 IST</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>Mercedes-Benz Tech Malaysia</h2><span class="chip">Internship</span></div>
+<p class="role">Intern, IT</p>
+<p class="meta">Applied 26 Dec 2026 · Puchong/Kuala Lumpur · Req MER0004B53</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 26 Dec, 21:02 IST; email-verification request received</p>
+<p class="line"><span class="label">Stage</span> Submitted — status: Let&#x27;s start!</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted — status: Let&#x27;s start!" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><span style="width:35%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Microsoft</h2><span class="chip">Full-time</span></div>
+<p class="role">Software Engineer</p>
+<p class="meta">Applied 26 Dec 2026 · Hyderabad · Req 200050103</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 26 Dec, 21:53 IST</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Microsoft</h2><span class="chip">Full-time</span></div>
+<p class="role">Software Engineering, CoreAI</p>
+<p class="meta">Applied 26 Dec 2026 · Redmond, US · Req 1970393557114914</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 26 Dec, 21:56 IST (job 200070000)</p>
+<p class="line"><span class="label">Stage</span> Submitted · Summer 2027 start</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted · Summer 2027 start" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>Proofpoint</h2><span class="chip">Internship</span></div>
+<p class="role">AI Research Intern</p>
+<p class="meta">Applied 26 Dec 2026 · Hyderabad · Req R15075</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 26 Dec, 14:48 IST</p>
+<p class="line"><span class="label">Stage</span> Application under Review</p>
+<div class="bar" role="progressbar" aria-label="Progress: Application under Review" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span style="width:40%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>Shopee</h2><span class="chip">Internship</span></div>
+<p class="role">Frontend Engineer Intern, Web FE Platform (Spring 2027)</p>
+<p class="meta">Applied 26 Dec 2026 · Singapore · Req 138614</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 26 Dec, 20:59 IST</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card is-closed" data-cat="closed">
+<div class="card-top"><h2>Canonical</h2><span class="chip">Closed</span></div>
+<p class="role">Graduate Software Engineer</p>
+<p class="meta">Applied 25 Dec 2026 · Remote/WFH · Req 8456286</p>
+<p class="line"><span class="label">Email update</span> Rejection email 27 Dec 2026</p>
+<p class="line"><span class="label">Stage</span> Closed — not progressing; same role reconsiderable once every six months</p>
+<div class="bar" role="progressbar" aria-label="Progress: Closed — not progressing; same role reconsiderable once every six months" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span style="width:100%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>CEDAT NEXUS</h2><span class="chip">Internship</span></div>
+<p class="role">Artifical Inteligence Intern (via Unstop)</p>
+<p class="meta">Applied 25 Dec 2026 · Location / requisition not recorded</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 25 Dec, 10:16 IST</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>HRise</h2><span class="chip">Internship</span></div>
+<p class="role">AI Product Internship (via Unstop)</p>
+<p class="meta">Applied 25 Dec 2026 · Location / requisition not recorded</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 25 Dec, 10:11 IST</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card is-closed" data-cat="closed">
+<div class="card-top"><h2>InLighnX Global</h2><span class="chip">Closed</span></div>
+<p class="role">AI Agent Automation Internship (via Unstop)</p>
+<p class="meta">Applied 25 Dec 2026 · Location / requisition not recorded</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 25 Dec, 10:13 IST</p>
+<p class="line"><span class="label">Stage</span> Closed 26 Dec — ₹4,000 enrollment fee demanded; declined</p>
+<div class="bar" role="progressbar" aria-label="Progress: Closed 26 Dec — ₹4,000 enrollment fee demanded; declined" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span style="width:100%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Jio</h2><span class="chip">Full-time</span></div>
+<p class="role">Software Development Engineer I</p>
+<p class="meta">Applied 25 Dec 2026 · Mumbai · Req 88011851</p>
+<p class="line"><span class="label">Email update</span> Test-details mail 25 Dec; acknowledgement received</p>
+<p class="line"><span class="label">Stage</span> In Process — test completed 25 Dec, awaiting result/shortlist</p>
+<div class="bar" role="progressbar" aria-label="Progress: In Process — test completed 25 Dec, awaiting result/shortlist" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="width:60%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Oracle</h2><span class="chip">Full-time</span></div>
+<p class="role">Software Developer Engineer</p>
+<p class="meta">Applied 25 Dec 2026 · Bengaluru · Req 352946</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail received 25 Dec</p>
+<p class="line"><span class="label">Stage</span> Submitted · portal status New</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted · portal status New" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>SkillMe</h2><span class="chip">Internship</span></div>
+<p class="role">Software Development Internship (via Unstop)</p>
+<p class="meta">Applied 25 Dec 2026 · Location / requisition not recorded</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 25 Dec, 10:16 IST</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>Thales</h2><span class="chip">Internship</span></div>
+<p class="role">Software Intern</p>
+<p class="meta">Applied 25 Dec 2026 · Bengaluru · Req R0347867</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail received 25 Dec</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>Visa</h2><span class="chip">Internship</span></div>
+<p class="role">Software Engineering Intern</p>
+<p class="meta">Applied 25 Dec 2026 · Bengaluru · Req REF087685W</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 25 Dec, 08:49 IST</p>
+<p class="line"><span class="label">Stage</span> Application Under Review</p>
+<div class="bar" role="progressbar" aria-label="Progress: Application Under Review" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span style="width:40%"></span></div>
+</li>
+<li class="card is-closed" data-cat="closed">
+<div class="card-top"><h2>Wipro</h2><span class="chip">Closed</span></div>
+<p class="role">Developer L1</p>
+<p class="meta">Applied 25 Dec 2026 · Bengaluru · Req 224330</p>
+<p class="line"><span class="label">Email update</span> Rejection email 25 Dec 2026, 12:32 IST</p>
+<p class="line"><span class="label">Stage</span> Closed — not moving forward</p>
+<div class="bar" role="progressbar" aria-label="Progress: Closed — not moving forward" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span style="width:100%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Wipro</h2><span class="chip">Full-time</span></div>
+<p class="role">Elite</p>
+<p class="meta">Applied 25 Dec 2026 · Bengaluru · Req 226657</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail 25 Dec, 12:43 IST</p>
+<p class="line"><span class="label">Stage</span> Reviewing applications</p>
+<div class="bar" role="progressbar" aria-label="Progress: Reviewing applications" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span style="width:40%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>Amazon</h2><span class="chip">Internship</span></div>
+<p class="role">SDE Intern Jan 2027</p>
+<p class="meta">Applied 24 Dec 2026 · Bengaluru · Req 10517894</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail received 24 Dec evening</p>
+<p class="line"><span class="label">Stage</span> Under consideration</p>
+<div class="bar" role="progressbar" aria-label="Progress: Under consideration" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span style="width:40%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Bank of America</h2><span class="chip">Full-time</span></div>
+<p class="role">Software Engineer, Class of 2027</p>
+<p class="meta">Applied 24 Dec 2026 · Hyderabad/Chennai pref · Req 26045561</p>
+<p class="line"><span class="label">Email update</span> No email update recorded</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Citi</h2><span class="chip">Full-time</span></div>
+<p class="role">Services – Full Time Analyst, India, 2027</p>
+<p class="meta">Applied 24 Dec 2026 · Mumbai · Req 261009060</p>
+<p class="line"><span class="label">Email update</span> Plum Profile invite 24 Dec; reminders 25, 26 and 27 Dec</p>
+<p class="line"><span class="label">Stage</span> Assessment pending — Plum Profile begun, complete by 7 Jan 2027</p>
+<div class="bar" role="progressbar" aria-label="Progress: Assessment pending — Plum Profile begun, complete by 7 Jan 2027" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span style="width:50%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Cornerstone OnDemand</h2><span class="chip">Full-time</span></div>
+<p class="role">Associate AI Engineer</p>
+<p class="meta">Applied 24 Dec 2026 · Hyderabad · Req 11998</p>
+<p class="line"><span class="label">Email update</span> Portal confirmation received; no reference number</p>
+<p class="line"><span class="label">Stage</span> Submitted · start date given 1 Jun 2027</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted · start date given 1 Jun 2027" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>HCLTech</h2><span class="chip">Full-time</span></div>
+<p class="role">Campus-Beginner</p>
+<p class="meta">Applied 24 Dec 2026 · Chennai · Req 35028</p>
+<p class="line"><span class="label">Email update</span> No email update recorded</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>Hevo Data</h2><span class="chip">Internship</span></div>
+<p class="role">Associate SDE Intern</p>
+<p class="meta">Applied 24 Dec 2026 · Bengaluru</p>
+<p class="line"><span class="label">Email update</span> No email update recorded</p>
+<p class="line"><span class="label">Stage</span> Submitted via Lever</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted via Lever" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Infosys</h2><span class="chip">Full-time</span></div>
+<p class="role">Systems Engineer 2027 campus registration</p>
+<p class="meta">Applied 24 Dec 2026 · Location / requisition not recorded</p>
+<p class="line"><span class="label">Email update</span> No email update recorded</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>ION Group</h2><span class="chip">Full-time</span></div>
+<p class="role">Software Developer, 2027 Leadership Development Program</p>
+<p class="meta">Applied 24 Dec 2026 · Hyderabad pref</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail received 24 Dec evening</p>
+<p class="line"><span class="label">Stage</span> Application received</p>
+<div class="bar" role="progressbar" aria-label="Progress: Application received" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><span style="width:35%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>NTT DATA</h2><span class="chip">Full-time</span></div>
+<p class="role">Associate Engineer - AI services</p>
+<p class="meta">Applied 24 Dec 2026 · Chennai hybrid · Req R-151207</p>
+<p class="line"><span class="label">Email update</span> Candidate CAND-3814592</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>PayPal</h2><span class="chip">Internship</span></div>
+<p class="role">Cyber Security Engineer – Intern</p>
+<p class="meta">Applied 24 Dec 2026 · Bengaluru · Req R0139912</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail received 24 Dec evening</p>
+<p class="line"><span class="label">Stage</span> Under review</p>
+<div class="bar" role="progressbar" aria-label="Progress: Under review" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span style="width:40%"></span></div>
+</li>
+<li class="card is-closed" data-cat="closed">
+<div class="card-top"><h2>Qubit Pharmaceuticals</h2><span class="chip">Closed</span></div>
+<p class="role">Javascript Developer (via Skilluo)</p>
+<p class="meta">Applied On/before 24 Dec 2026 · Location / requisition not recorded</p>
+<p class="line"><span class="label">Email update</span> Assessment invite received 24 Dec</p>
+<p class="line"><span class="label">Stage</span> Closed 26 Dec — ₹150 fee demanded; not paid (fee trap)</p>
+<div class="bar" role="progressbar" aria-label="Progress: Closed 26 Dec — ₹150 fee demanded; not paid (fee trap)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span style="width:100%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Target</h2><span class="chip">Full-time</span></div>
+<p class="role">Apprentice – Technology</p>
+<p class="meta">Applied 24 Dec 2026 · Bengaluru · Req R0000483032</p>
+<p class="line"><span class="label">Email update</span> Confirmation mail received 24 Dec evening</p>
+<p class="line"><span class="label">Stage</span> In Progress</p>
+<div class="bar" role="progressbar" aria-label="Progress: In Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span style="width:40%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>TOMIA (Lumine Group)</h2><span class="chip">Internship</span></div>
+<p class="role">Software Engineer Intern</p>
+<p class="meta">Applied 24 Dec 2026 · Bengaluru · Req JR108244</p>
+<p class="line"><span class="label">Email update</span> No email update recorded</p>
+<p class="line"><span class="label">Stage</span> In Progress</p>
+<div class="bar" role="progressbar" aria-label="Progress: In Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span style="width:40%"></span></div>
+</li>
+<li class="card is-closed" data-cat="closed">
+<div class="card-top"><h2>Wipro</h2><span class="chip">Closed</span></div>
+<p class="role">Developer L1</p>
+<p class="meta">Applied 24 Dec 2026 · Bengaluru · Req 224242</p>
+<p class="line"><span class="label">Email update</span> Rejection email 25 Dec 2026, 01:32 IST</p>
+<p class="line"><span class="label">Stage</span> Closed — not moving forward</p>
+<div class="bar" role="progressbar" aria-label="Progress: Closed — not moving forward" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span style="width:100%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Goldman Sachs</h2><span class="chip">Full-time</span></div>
+<p class="role">Application received</p>
+<p class="meta">Applied 17 Dec 2026 · Location / requisition not recorded</p>
+<p class="line"><span class="label">Email update</span> Application-received mail recorded 17 Dec</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>Salesforce</h2><span class="chip">Internship</span></div>
+<p class="role">Summer 2027 Intern – Software Engineer</p>
+<p class="meta">Applied 17 Dec 2026 · Location / requisition not recorded</p>
+<p class="line"><span class="label">Email update</span> No email update recorded</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Carelon Global Solutions</h2><span class="chip">Full-time</span></div>
+<p class="role">Associate Software Engineer</p>
+<p class="meta">Applied 13 Dec 2026 · Req JR180452</p>
+<p class="line"><span class="label">Email update</span> Application recorded from email</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Sapiens</h2><span class="chip">Full-time</span></div>
+<p class="role">Off-Campus Hiring Drive</p>
+<p class="meta">Applied 12 Dec 2026 · Location / requisition not recorded</p>
+<p class="line"><span class="label">Email update</span> Application recorded from email</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="intern">
+<div class="card-top"><h2>EDMO</h2><span class="chip">Internship</span></div>
+<p class="role">Software Engineer – Intern</p>
+<p class="meta">Applied 11 Dec 2026 · Location / requisition not recorded</p>
+<p class="line"><span class="label">Email update</span> Application recorded from email</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Capgemini</h2><span class="chip">Full-time</span></div>
+<p class="role">Software Engineer</p>
+<p class="meta">Applied 9 Dec 2026 · Location / requisition not recorded</p>
+<p class="line"><span class="label">Email update</span> Application recorded from email</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>EY</h2><span class="chip">Full-time</span></div>
+<p class="role">Associate Analyst</p>
+<p class="meta">Applied 8 Dec 2026 · Location / requisition not recorded</p>
+<p class="line"><span class="label">Email update</span> Thanks-for-applying mail received 8 Dec</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>L&amp;T</h2><span class="chip">Full-time</span></div>
+<p class="role">Engineer Trainee</p>
+<p class="meta">Applied 29 Nov 2026 · Req LNT/ET/1891936</p>
+<p class="line"><span class="label">Email update</span> Application recorded from email</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Qualcomm</h2><span class="chip">Full-time</span></div>
+<p class="role">2027 Campus Hire – Associate Engineer SW</p>
+<p class="meta">Applied 28 Nov 2026 · Req 3094023</p>
+<p class="line"><span class="label">Email update</span> No email update recorded</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>Qualcomm</h2><span class="chip">Full-time</span></div>
+<p class="role">2027 Campus Hire – Associate Engineer HW</p>
+<p class="meta">Applied 28 Nov 2026 · Req 3094021</p>
+<p class="line"><span class="label">Email update</span> No email update recorded</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+<li class="card" data-cat="fulltime">
+<div class="card-top"><h2>EY</h2><span class="chip">Full-time</span></div>
+<p class="role">Campus-hire position</p>
+<p class="meta">Applied 26 Nov 2026 · Location / requisition not recorded</p>
+<p class="line"><span class="label">Email update</span> Application recorded from email</p>
+<p class="line"><span class="label">Stage</span> Submitted</p>
+<div class="bar" role="progressbar" aria-label="Progress: Submitted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span style="width:25%"></span></div>
+</li>
+</ul>
+<p class="empty" id="empty">No applications in this view.</p>
+<footer>Ordered by applied date, latest first. Internships and Full-time show applications still in process; closed applications appear under All (in date order) and Closed.</footer>
+</main>
 <script>
-const STAGES={"Received":["Application Received",25,"received"],"Under Review":["Under Review",40,"review"],"Assessment Pending":["Assessment Pending",50,"assessment"],"Test Completed":["Test Completed",60,"test"],"Closed":["Closed",100,"closed"]};
-const DATA=[
-["internship","EDMO","Software Engineer Intern","11 Dec 2026","—","No email update yet","Received"],
-["internship","Salesforce","Summer 2027 Intern, Software Engineer","17 Dec 2026","—","Watching for assessment invite","Received"],
-["internship","TOMIA","Software Engineer Intern","24 Dec 2026","Bengaluru · JR108244","No confirmation email; portal shows In Progress","Under Review"],
-["internship","Hevo Data","Associate SDE Intern","24 Dec 2026","Bengaluru","No confirmation email yet","Received"],
-["internship","Amazon","SDE Intern, Jan 2027","24 Dec 2026","Bengaluru · 10517894","Confirmation email, 24 Dec evening","Under Review"],
-["internship","PayPal","Cyber Security Engineer Intern","24 Dec 2026","Bengaluru · R0139912","Confirmation email, 24 Dec evening","Under Review"],
-["internship","Thales","Software Intern","25 Dec 2026","Bengaluru · R0347867","Confirmation email, 25 Dec","Received"],
-["internship","Visa","Software Engineering Intern","25 Dec 2026","Bengaluru · REF087685W","Update email, 25 Dec 08:49","Under Review"],
-["internship","SkillMe","Software Development Internship (Unstop)","25 Dec 2026","—","Confirmation email, 25 Dec 10:16","Received"],
-["internship","CEDAT NEXUS","AI Intern (Unstop)","25 Dec 2026","—","Confirmation email, 25 Dec","Received"],
-["internship","HRise","AI Product Internship (Unstop)","25 Dec 2026","—","Confirmation email, 25 Dec 10:11","Received"],
-["internship","Proofpoint","AI Research Intern","26 Dec 2026","Hyderabad · R15075","Confirmation email, 26 Dec 14:48","Under Review"],
-["internship","Shopee","Frontend Engineer Intern","26 Dec 2026","Singapore · 138614","Confirmation email, 26 Dec","Received"],
-["internship","Mercedes-Benz Malaysia","Intern IT","26 Dec 2026","Kuala Lumpur · MER0004B53","Confirmation and email-verification email, 26 Dec — verification pending","Received"],
-["internship","Cloudflare","SWE Intern 2027","26 Dec 2026","Austin · 8199958","Confirmation email, 26 Dec","Received"],
-["internship","Carousell / Cho Tot","Fullstack Engineer Intern","26 Dec 2026","Vietnam","Application email sent; no reply yet","Received"],
-["internship","Pramana","Intern, Software","27 Dec 2026","Bengaluru · 14191","No confirmation email yet","Received"],
-["internship","Cigna / Evernorth","HIH Co-Op / Intern","28 Dec 2026","Hyderabad · 26015537","Portal shows Application Received; watching for email","Received"],
-["fulltime","EY","Campus-hire","26 Nov 2026","—","No email update yet","Received"],
-["fulltime","Qualcomm","2027 Campus Hire, Associate Engineer SW","28 Nov 2026","3094023","Watching for assessment invite","Received"],
-["fulltime","Qualcomm","2027 Campus Hire, Associate Engineer HW","28 Nov 2026","3094021","Watching for assessment invite","Received"],
-["fulltime","L&T","Engineer Trainee","29 Nov 2026","LNT/ET/1891936","No email update yet","Received"],
-["fulltime","EY","Associate Analyst","8 Dec 2026","—","Thank-you-for-applying email, 8 Dec","Received"],
-["fulltime","Capgemini","Software Engineer","9 Dec 2026","—","No email update yet","Received"],
-["fulltime","Sapiens","Off-Campus Hiring Drive","12 Dec 2026","—","No email update yet","Received"],
-["fulltime","Carelon","Associate Software Engineer","13 Dec 2026","JR180452","No email update yet","Received"],
-["fulltime","Goldman Sachs","Application received","17 Dec 2026","—","Application-received email","Received"],
-["fulltime","NTT DATA","Associate Engineer, AI Services","24 Dec 2026","Chennai · R-151207","No confirmation email; submitted on portal","Received"],
-["fulltime","Bank of America","Software Engineer, Class of 2027","24 Dec 2026","Hyderabad/Chennai · 26045561","Verification email only","Received"],
-["fulltime","ION Group","Software Developer 2027, LDP","24 Dec 2026","Hyderabad","Confirmation email, 24 Dec evening","Received"],
-["fulltime","Cornerstone","Associate AI Engineer","24 Dec 2026","Hyderabad · 11998","No confirmation email yet","Received"],
-["fulltime","Citi","Services Full Time Analyst 2027","24 Dec 2026","Mumbai · 261009060","Plum Profile invite and reminders, 25/26/27 Dec — deadline 7 Jan 2027","Assessment Pending"],
-["fulltime","HCLTech","Campus-Beginner","24 Dec 2026","Chennai · 35028","No confirmation email yet","Received"],
-["fulltime","Target","Apprentice, Technology","24 Dec 2026","Bengaluru · R0000483032","Confirmation email, 24 Dec evening","Under Review"],
-["fulltime","Infosys","Systems Engineer 2027 registration","24 Dec 2026","—","No confirmation email yet","Received"],
-["fulltime","Oracle","Software Developer Engineer","25 Dec 2026","Bengaluru · 352946","Confirmation email, 25 Dec","Received"],
-["fulltime","Wipro","Elite","25 Dec 2026","Bengaluru · 226657","Confirmation email, 25 Dec 12:43","Under Review"],
-["fulltime","Jio","SDE I","25 Dec 2026","Mumbai · 88011851","Test email received; test completed 25 Dec night","Test Completed"],
-["fulltime","Cisco","Software Engineer, Webex","26 Dec 2026","Bengaluru · 2034667-1","No confirmation email yet","Received"],
-["fulltime","Cisco","Software Engineer","26 Dec 2026","Bengaluru · 2031618-2","No confirmation email yet","Received"],
-["fulltime","Adobe","2027 University Graduate, SWE","26 Dec 2026","USA · R172083","Confirmation email, 26 Dec","Received"],
-["fulltime","Databricks","SWE New Grad 2027","26 Dec 2026","London · P-1609","Confirmation email, 26 Dec","Received"],
-["fulltime","Microsoft","Software Engineer","26 Dec 2026","Hyderabad · 200050103","Confirmation email, 26 Dec","Received"],
-["fulltime","Microsoft","Software Engineering, CoreAI","26 Dec 2026","Redmond","Confirmation email, 26 Dec","Received"],
-["fulltime","HCLTech","Engineer, IT Security","28 Dec 2026","Bengaluru · 109847","No confirmation email yet","Received"],
-["closed","Wipro","Developer L1","24 Dec 2026","224242","Rejection email, 25 Dec","Closed"],
-["closed","Wipro","Developer L1","25 Dec 2026","224330","Rejection email, 25 Dec","Closed"],
-["closed","Qubit","JavaScript Developer","26 Dec 2026","—","Closed 26 Dec (fee trap)","Closed"],
-["closed","Canonical","Graduate SWE","25 Dec 2026","—","Rejection email, 27 Dec","Closed"],
-["closed","InLighnX","AI Agent Intern","26 Dec 2026","—","Closed 26 Dec (fee trap)","Closed"]];
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function card(a){const s=STAGES[a[6]];return '<article class="card" data-cat="'+a[0]+'" data-company="'+esc(a[1].toLowerCase())+'"><h3>'+esc(a[1])+'</h3><p class="role">'+esc(a[2])+'</p><dl class="meta"><div><dt>Applied</dt><dd>'+esc(a[3])+'</dd></div><div><dt>Location / Req</dt><dd>'+esc(a[4])+'</dd></div></dl><p class="email"><b>Email:</b> '+esc(a[5])+'</p><div class="stage-row"><span class="chip '+s[2]+'">'+s[0]+'</span><span class="pct">'+s[1]+'%</span></div><div class="bar" role="progressbar" aria-valuenow="'+s[1]+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+s[0]+'"><div class="fill '+s[2]+'" style="width:'+s[1]+'%"></div></div></article>'}
-document.getElementById("grid").innerHTML=DATA.slice().sort((a,b)=>Date.parse(b[3])-Date.parse(a[3])).map(card).join("");
-let active="all";const count=document.getElementById("count"),empty=document.getElementById("empty");
-function apply(){let n=0;document.querySelectorAll('#grid .card').forEach(cardEl=>{const show=(active==="all"||active===cardEl.dataset.cat);cardEl.hidden=!show;if(show)n++});empty.hidden=n!==0;count.textContent="Showing "+n+" of 50 applications, latest applied first"}
-document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected","false"));t.setAttribute("aria-selected","true");active=t.dataset.filter;apply()}));
-apply();
+(function(){
+  var buttons=document.querySelectorAll('.filters button');
+  var cards=document.querySelectorAll('#cards .card');
+  var empty=document.getElementById('empty');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      buttons.forEach(function(b){b.setAttribute('aria-pressed', b===btn ? 'true' : 'false');});
+      var f=btn.getAttribute('data-filter'), shown=0;
+      cards.forEach(function(c){
+        var show=(f==='all'||c.getAttribute('data-cat')===f);
+        c.style.display=show?'':'none';
+        if(show)shown++;
+      });
+      empty.style.display=shown?'none':'block';
+    });
+  });
+})();
 </script>
 </body>
 </html>
