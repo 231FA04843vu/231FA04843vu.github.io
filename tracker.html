@@ -5,52 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alla Vamsikrishna — Application Tracker</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0d1117;color:#e6edf3;line-height:1.55}
-main{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.7rem;line-height:1.25;margin:8px 0 4px}h2{font-size:1.15rem;margin:28px 0 10px;color:#7ee787}.sub{color:#8b949e;margin:0 0 20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:16px}.num{font-size:2rem;font-weight:700}.label{color:#8b949e}
-.alert{background:#2d1b00;border:1px solid #9e6a03;border-radius:12px;padding:14px 16px}.alert li{margin:6px 0}
-section{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:6px 16px 14px;margin-top:14px}ul{padding-left:20px}li{margin:5px 0}.date{color:#58a6ff;font-weight:600}footer{color:#8b949e;font-size:.9rem;margin-top:24px}
+*{box-sizing:border-box}body{margin:0;background:#0a120c;color:#f5f7f2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:28px 18px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.top h1{font-size:1rem;letter-spacing:.14em;color:#a3e635;margin:0;font-weight:800}
+.refresh{background:#a3e635;color:#0a120c;border:0;border-radius:999px;padding:9px 20px;font:inherit;font-weight:700;cursor:pointer;flex:none}
+.refresh:active{transform:scale(.97)}
+.score{display:flex;gap:10px;margin:34px 0 14px}.score div{flex:1}.num{font-size:4.2rem;line-height:1;font-weight:800}.white{color:#fff}.lime{color:#a3e635}.pink{color:#fb7185}
+.lab{font-size:.78rem;letter-spacing:.16em;font-weight:700;color:#cbd5c0;margin-top:8px}
+.snap{color:#9aa79b;font-size:.92rem;margin:14px 0 22px}
+.banner{background:#3d2c07;border:1px solid #8a6414;border-radius:24px;padding:20px 22px;margin:0 0 30px}
+.banner h2{margin:0 0 8px;font-size:1.25rem;color:#fbbf24}.banner p{margin:0;color:#fde68a}
+h2.sec{font-size:1.45rem;margin:30px 0 16px}
+.card{background:#121c13;border:1px solid #22301f;border-left:5px solid #facc15;border-radius:24px;padding:18px 20px;margin:0 0 14px}
+.card h3{margin:0 0 6px;font-size:1.08rem}.card p{margin:0;color:#c9d4c5}.pill{display:inline-block;background:#451a03;color:#fbbf24;border:1px solid #92400e;border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700;vertical-align:middle;margin-left:8px}
+.plain{border-left-color:#2f4429}.date{color:#a3e635;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0;color:#e7eee2}.closed{border-left-color:#fb7185}
+footer{color:#7d8b7e;font-size:.88rem;text-align:center;margin-top:34px}
+@media(max-width:420px){.num{font-size:3.4rem}.top h1{font-size:.86rem}}
 </style>
 </head>
 <body>
 <main>
-<h1>Alla Vamsikrishna — Application Tracker</h1>
-<p class="sub">Snapshot: 28 Dec 2026</p>
-<div class="cards">
-<div class="card"><div class="num">50</div><div class="label">tracked</div></div>
-<div class="card"><div class="num">45</div><div class="label">process lo</div></div>
-<div class="card"><div class="num">5</div><div class="label">closed</div></div>
+<div class="top"><h1>NEE APPLICATION SCOREBOARD</h1><button class="refresh" onclick="location.reload()">Refresh</button></div>
+<div class="score">
+<div><div class="num white">50</div><div class="lab">TRACKED</div></div>
+<div><div class="num lime">45</div><div class="lab">PROCESS LO</div></div>
+<div><div class="num pink">5</div><div class="lab">CLOSED</div></div>
 </div>
-<h2>⚠️ Attention</h2>
-<div class="alert"><ul>
-<li><strong>Citi Plum</strong> — deadline 7 Jan 2027</li>
-<li><strong>Mercedes</strong> — email verification</li>
-</ul></div>
-<h2>Recent applications</h2>
-<section><p class="date">28 Dec 2026</p><ul>
-<li>Cigna, Hyderabad — 26015537 — Application Received</li>
-<li>HCLTech, Bengaluru — 109847</li>
-</ul></section>
-<section><p class="date">27 Dec 2026</p><ul>
-<li>Pramana, Bengaluru — 14191</li>
-</ul></section>
-<section><p class="date">26 Dec 2026</p><ul>
-<li>Cisco ×2</li><li>Proofpoint</li><li>Shopee</li><li>Mercedes</li><li>Adobe</li><li>Databricks</li><li>Cloudflare</li><li>Carousell</li><li>Microsoft ×2</li>
-</ul></section>
-<section><p class="date">25 Dec 2026</p><ul>
-<li>Thales</li><li>Visa</li><li>Oracle</li><li>Wipro Elite</li><li>Jio — test completed</li>
-</ul></section>
-<section><p class="date">24 Dec 2026</p><ul>
-<li>Amazon</li><li>Target</li><li>PayPal</li><li>Citi</li><li>ION</li><li>Cornerstone</li><li>NTT DATA</li><li>Bank of America</li><li>TOMIA</li><li>Hevo</li><li>HCLTech</li><li>Infosys</li>
-</ul></section>
-<h2>Closed (5)</h2>
-<section><ul>
-<li>Wipro ×2</li>
-<li>Canonical</li>
-<li>Qubit — fee trap</li>
-<li>InLighnX — fee trap</li>
-</ul></section>
-<footer>Last updated: 28 Dec 2026</footer>
+<p class="snap">Snapshot 2026-12-28 · Last Gmail check: 28 Dec 2026, 17:45 IST (both personal and college accounts)</p>
+<div class="banner"><h2>⚠ Citi Plum Profile — inka 10 rojulu</h2><p>Personality test nuvve answer cheyyali, link 7 Jan 2027 lopu expire avuthundi. Oka 30 mins pettuko ra, idhe ippudu main live task.</p></div>
+<h2 class="sec">Attention kavali (5)</h2>
+<div class="card"><h3>Citi <span class="pill">Deadline 7 Jan</span></h3><p>Plum Profile personality test — link 7 Jan 2027 lopu expire avuthundi. Nuvve answer cheyyali, oka 30 mins pettuko.</p></div>
+<div class="card"><h3>Mercedes-Benz Tech Malaysia</h3><p>Intern IT — email verification pending. Verify cheyyi, lekapothe application process lo munduku velladu.</p></div>
+<div class="card"><h3>MyCareernet</h3><p>Profile / application incomplete — complete cheyyali.</p></div>
+<div class="card"><h3>EY Techathon</h3><p>Registration / application incomplete — complete cheyyali.</p></div>
+<h2 class="sec">Recent submissions</h2>
+<div class="card plain"><div class="date">28 Dec 2026</div><h3>Cigna, Hyderabad</h3><p>26015537 — Application Received</p></div>
+<div class="card plain"><div class="date">28 Dec 2026</div><h3>HCLTech, Bengaluru</h3><p>109847</p></div>
+<div class="card plain"><div class="date">27 Dec 2026</div><h3>Pramana, Bengaluru</h3><p>14191</p></div>
+<div class="card plain"><div class="date">26 Dec 2026</div><ul><li>Cisco ×2</li><li>Proofpoint</li><li>Shopee</li><li>Mercedes</li><li>Adobe</li><li>Databricks</li><li>Cloudflare</li><li>Carousell</li><li>Microsoft ×2</li></ul></div>
+<div class="card plain"><div class="date">25 Dec 2026</div><ul><li>Thales</li><li>Visa</li><li>Oracle</li><li>Wipro Elite</li><li>Jio — test completed</li></ul></div>
+<div class="card plain"><div class="date">24 Dec 2026</div><ul><li>Amazon</li><li>Target</li><li>PayPal</li><li>Citi</li><li>ION</li><li>Cornerstone</li><li>NTT DATA</li><li>Bank of America</li><li>TOMIA</li><li>Hevo</li><li>HCLTech</li><li>Infosys</li></ul></div>
+<h2 class="sec">Closed (5)</h2>
+<div class="card closed"><h3>Wipro ×2</h3><p>Closed</p></div>
+<div class="card closed"><h3>Canonical</h3><p>Closed</p></div>
+<div class="card closed"><h3>Qubit</h3><p>Fee trap — closed</p></div>
+<div class="card closed"><h3>InLighnX</h3><p>Fee trap — closed</p></div>
+<footer>Alla Vamsikrishna — Application Tracker · 28 Dec 2026</footer>
 </main>
 </body>
 </html>
