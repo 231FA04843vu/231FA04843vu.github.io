@@ -16,10 +16,10 @@ h1{font-size:1.5rem;margin:0;font-weight:650;letter-spacing:-.01em}.subtitle{col
 .stat{padding:18px 20px}.stat .n{font-size:2rem;font-weight:650;line-height:1.1}.stat .l{color:#5b6672;font-size:.9rem;margin-top:2px}
 .attention{border-left:4px solid #d97706;padding:16px 20px;margin-bottom:24px}.attention h2{font-size:1rem;margin:0 0 6px}.attention ul{margin:0;padding-left:20px;color:#374151}.attention li{margin:3px 0}
 .toolbar{position:sticky;top:0;background:#f6f7f9;padding:12px 0;z-index:10;border-bottom:1px solid #e3e6ea;margin-bottom:8px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tab{background:#fff;border:1px solid #c9d1d9;border-radius:999px;padding:7px 16px;font:inherit;font-size:.95rem;color:#374151;cursor:pointer}.tab:hover{border-color:#2563eb;color:#2563eb}.tab[aria-selected="true"]{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:600}
-.search label{display:block;font-size:.9rem;font-weight:600;margin-bottom:6px}
-.search input{width:100%;max-width:420px;background:#fff;border:1px solid #c9d1d9;border-radius:8px;padding:10px 14px;font:inherit;color:#17202a}.search input::placeholder{color:#8a94a0}
+.tabs{display:flex;gap:6px;flex-wrap:nowrap;margin-bottom:4px}
+.tabs{display:flex;gap:6px;flex-wrap:nowrap;margin-bottom:4px}.tab{flex:1 1 0;min-width:0;white-space:nowrap;text-align:center;background:#fff;border:1px solid #c9d1d9;border-radius:999px;padding:6px 4px;font:inherit;font-size:.82rem;color:#374151;cursor:pointer}.tab:hover{border-color:#2563eb;color:#2563eb}.tab[aria-selected="true"]{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:600}
+ 
+ 
 .count{color:#5b6672;font-size:.9rem;margin:10px 0 0}
 section{margin-top:28px}section h2{font-size:1.2rem;margin:0 0 4px}section .desc{color:#5b6672;font-size:.92rem;margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
@@ -60,13 +60,13 @@ footer{color:#5b6672;font-size:.88rem;margin-top:40px;border-top:1px solid #e3e6
 <button class="tab" role="tab" aria-selected="false" data-filter="fulltime" type="button">Full-time (27)</button>
 <button class="tab" role="tab" aria-selected="false" data-filter="closed" type="button">Closed (5)</button>
 </div>
-<div class="search"><label for="search">Search by company</label><input id="search" type="search" placeholder="e.g. Cisco" autocomplete="off"></div>
+ 
 <p class="count" id="count" aria-live="polite"></p>
 </div>
-<section id="sec-internship" aria-labelledby="h-internship"><h2 id="h-internship">Internships (18)</h2><p class="desc">Internship and co-op applications currently in process.</p><div class="grid" id="grid-internship"></div></section>
-<section id="sec-fulltime" aria-labelledby="h-fulltime"><h2 id="h-fulltime">Full-time roles (27)</h2><p class="desc">Full-time, campus-hire and graduate applications currently in process.</p><div class="grid" id="grid-fulltime"></div></section>
-<section id="sec-closed" aria-labelledby="h-closed"><h2 id="h-closed">Closed (5)</h2><p class="desc">Rejected or closed applications.</p><div class="grid" id="grid-closed"></div></section>
-<p class="empty" id="empty" hidden>No applications match your search.</p>
+<div class="grid" id="grid" style="margin-top:20px"></div>
+ 
+ 
+<p class="empty" id="empty" hidden>No applications in this section.</p>
 <footer>Alla Vamsikrishna · Application Tracker · Updated 28 December 2026</footer>
 </div>
 <script>
@@ -124,11 +124,11 @@ const DATA=[
 ["closed","InLighnX","AI Agent Intern","26 Dec 2026","—","Closed 26 Dec (fee trap)","Closed"]];
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function card(a){const s=STAGES[a[6]];return '<article class="card" data-cat="'+a[0]+'" data-company="'+esc(a[1].toLowerCase())+'"><h3>'+esc(a[1])+'</h3><p class="role">'+esc(a[2])+'</p><dl class="meta"><div><dt>Applied</dt><dd>'+esc(a[3])+'</dd></div><div><dt>Location / Req</dt><dd>'+esc(a[4])+'</dd></div></dl><p class="email"><b>Email:</b> '+esc(a[5])+'</p><div class="stage-row"><span class="chip '+s[2]+'">'+s[0]+'</span><span class="pct">'+s[1]+'%</span></div><div class="bar" role="progressbar" aria-valuenow="'+s[1]+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+s[0]+'"><div class="fill '+s[2]+'" style="width:'+s[1]+'%"></div></div></article>'}
-["internship","fulltime","closed"].forEach(c=>{document.getElementById("grid-"+c).innerHTML=DATA.filter(a=>a[0]===c).map(card).join("")});
-let active="all";const search=document.getElementById("search"),count=document.getElementById("count"),empty=document.getElementById("empty");
-function apply(){const q=search.value.trim().toLowerCase();let n=0;["internship","fulltime","closed"].forEach(c=>{let visible=0;document.querySelectorAll('#grid-'+c+' .card').forEach(cardEl=>{const show=(active==="all"||active===c)&&(!q||cardEl.dataset.company.includes(q));cardEl.hidden=!show;if(show){visible++;n++}});document.getElementById("sec-"+c).hidden=visible===0});empty.hidden=n!==0;count.textContent="Showing "+n+" of 50 applications"}
+document.getElementById("grid").innerHTML=DATA.slice().sort((a,b)=>Date.parse(b[3])-Date.parse(a[3])).map(card).join("");
+let active="all";const count=document.getElementById("count"),empty=document.getElementById("empty");
+function apply(){let n=0;document.querySelectorAll('#grid .card').forEach(cardEl=>{const show=(active==="all"||active===cardEl.dataset.cat);cardEl.hidden=!show;if(show)n++});empty.hidden=n!==0;count.textContent="Showing "+n+" of 50 applications, latest applied first"}
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected","false"));t.setAttribute("aria-selected","true");active=t.dataset.filter;apply()}));
-search.addEventListener("input",apply);apply();
+apply();
 </script>
 </body>
 </html>
