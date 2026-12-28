@@ -7,32 +7,28 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a120c;color:#f5f7f2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
 main{max-width:560px;margin:0 auto;padding:28px 18px 56px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.top h1{font-size:1rem;letter-spacing:.14em;color:#a3e635;margin:0;font-weight:800}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px}.top h1{font-size:1rem;letter-spacing:.14em;color:#a3e635;margin:0;font-weight:800}
 .refresh{background:#a3e635;color:#0a120c;border:0;border-radius:999px;padding:9px 20px;font:inherit;font-weight:700;cursor:pointer;flex:none}
-.refresh:active{transform:scale(.97)}
 .score{display:flex;gap:10px;margin:34px 0 14px}.score div{flex:1}.num{font-size:4.2rem;line-height:1;font-weight:800}.white{color:#fff}.lime{color:#a3e635}.pink{color:#fb7185}
-.lab{font-size:.78rem;letter-spacing:.16em;font-weight:700;color:#cbd5c0;margin-top:8px}
-.snap{color:#9aa79b;font-size:.92rem;margin:14px 0 22px}
-.banner{background:#3d2c07;border:1px solid #8a6414;border-radius:24px;padding:20px 22px;margin:0 0 30px}
-.banner h2{margin:0 0 8px;font-size:1.25rem;color:#fbbf24}.banner p{margin:0;color:#fde68a}
+.lab{font-size:.78rem;letter-spacing:.16em;font-weight:700;color:#cbd5c0;margin-top:8px}.snap{color:#9aa79b;font-size:.92rem;margin:14px 0 22px}
+.banner{background:#3d2c07;border:1px solid #8a6414;border-radius:24px;padding:20px 22px;margin:0 0 30px}.banner h2{margin:0 0 8px;font-size:1.25rem;color:#fbbf24}.banner p{margin:0;color:#fde68a}
 h2.sec{font-size:1.45rem;margin:30px 0 16px}
 .card{background:#121c13;border:1px solid #22301f;border-left:5px solid #facc15;border-radius:24px;padding:18px 20px;margin:0 0 14px}
-.card h3{margin:0 0 6px;font-size:1.08rem}.card p{margin:0;color:#c9d4c5}.pill{display:inline-block;background:#451a03;color:#fbbf24;border:1px solid #92400e;border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700;vertical-align:middle;margin-left:8px}
-.plain{border-left-color:#2f4429}.date{color:#a3e635;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
-ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0;color:#e7eee2}.closed{border-left-color:#fb7185}
+.card h3{margin:0 0 6px;font-size:1.12rem}.card p{margin:0;color:#c9d4c5}.pill{display:inline-block;background:#451a03;color:#fbbf24;border:1px solid #92400e;border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700;vertical-align:middle;margin-left:8px}
+.search{width:100%;background:#121c13;border:1px solid #2f4429;border-radius:999px;color:#f5f7f2;font:inherit;padding:14px 20px;margin:4px 0 6px;outline:none}.search:focus{border-color:#a3e635}.search::placeholder{color:#7d8b7e}
+.count{color:#9aa79b;font-size:.9rem;margin:6px 4px 0}
+.app{border-left-color:#a3e635}.app.closed{border-left-color:#fb7185}.role{color:#e7eee2;font-weight:600;margin:0 0 10px}
+.meta{display:grid;grid-template-columns:118px 1fr;gap:4px 10px;font-size:.94rem}.meta dt{color:#8fa58c;font-weight:700}.meta dd{margin:0;color:#dbe6d6}
+.bar{background:#22301f;border-radius:999px;height:10px;overflow:hidden;margin:14px 0 8px}.fill{background:#a3e635;height:100%;border-radius:999px}.fill.amber{background:#fbbf24}.fill.red{background:#f43f5e}
+.stage{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}.stage b{color:#a3e635}.stage.closed b{color:#fb7185}.stage span{color:#9aa79b}
 footer{color:#7d8b7e;font-size:.88rem;text-align:center;margin-top:34px}
-@media(max-width:420px){.num{font-size:3.4rem}.top h1{font-size:.86rem}}
+@media(max-width:420px){.num{font-size:3.4rem}.top h1{font-size:.86rem}.meta{grid-template-columns:104px 1fr}}
 </style>
 </head>
 <body>
 <main>
 <div class="top"><h1>NEE APPLICATION SCOREBOARD</h1><button class="refresh" onclick="location.reload()">Refresh</button></div>
-<div class="score">
-<div><div class="num white">50</div><div class="lab">TRACKED</div></div>
-<div><div class="num lime">45</div><div class="lab">PROCESS LO</div></div>
-<div><div class="num pink">5</div><div class="lab">CLOSED</div></div>
-</div>
+<div class="score"><div><div class="num white">50</div><div class="lab">TRACKED</div></div><div><div class="num lime">45</div><div class="lab">PROCESS LO</div></div><div><div class="num pink">5</div><div class="lab">CLOSED</div></div></div>
 <p class="snap">Snapshot 2026-12-28 · Last Gmail check: 28 Dec 2026, 17:45 IST (both personal and college accounts)</p>
 <div class="banner"><h2>⚠ Citi Plum Profile — inka 10 rojulu</h2><p>Personality test nuvve answer cheyyali, link 7 Jan 2027 lopu expire avuthundi. Oka 30 mins pettuko ra, idhe ippudu main live task.</p></div>
 <h2 class="sec">Attention kavali (5)</h2>
@@ -40,19 +36,75 @@ footer{color:#7d8b7e;font-size:.88rem;text-align:center;margin-top:34px}
 <div class="card"><h3>Mercedes-Benz Tech Malaysia</h3><p>Intern IT — email verification pending. Verify cheyyi, lekapothe application process lo munduku velladu.</p></div>
 <div class="card"><h3>MyCareernet</h3><p>Profile / application incomplete — complete cheyyali.</p></div>
 <div class="card"><h3>EY Techathon</h3><p>Registration / application incomplete — complete cheyyali.</p></div>
-<h2 class="sec">Recent submissions</h2>
-<div class="card plain"><div class="date">28 Dec 2026</div><h3>Cigna, Hyderabad</h3><p>26015537 — Application Received</p></div>
-<div class="card plain"><div class="date">28 Dec 2026</div><h3>HCLTech, Bengaluru</h3><p>109847</p></div>
-<div class="card plain"><div class="date">27 Dec 2026</div><h3>Pramana, Bengaluru</h3><p>14191</p></div>
-<div class="card plain"><div class="date">26 Dec 2026</div><ul><li>Cisco ×2</li><li>Proofpoint</li><li>Shopee</li><li>Mercedes</li><li>Adobe</li><li>Databricks</li><li>Cloudflare</li><li>Carousell</li><li>Microsoft ×2</li></ul></div>
-<div class="card plain"><div class="date">25 Dec 2026</div><ul><li>Thales</li><li>Visa</li><li>Oracle</li><li>Wipro Elite</li><li>Jio — test completed</li></ul></div>
-<div class="card plain"><div class="date">24 Dec 2026</div><ul><li>Amazon</li><li>Target</li><li>PayPal</li><li>Citi</li><li>ION</li><li>Cornerstone</li><li>NTT DATA</li><li>Bank of America</li><li>TOMIA</li><li>Hevo</li><li>HCLTech</li><li>Infosys</li></ul></div>
+<input class="search" id="search" type="search" placeholder="🔎 Company search chey… (e.g. Cisco)" aria-label="Search by company">
+<p class="count" id="count"></p>
+<h2 class="sec">In Process (45)</h2>
+<div id="process"></div>
 <h2 class="sec">Closed (5)</h2>
-<div class="card closed"><h3>Wipro ×2</h3><p>Closed</p></div>
-<div class="card closed"><h3>Canonical</h3><p>Closed</p></div>
-<div class="card closed"><h3>Qubit</h3><p>Fee trap — closed</p></div>
-<div class="card closed"><h3>InLighnX</h3><p>Fee trap — closed</p></div>
+<div id="closed"></div>
 <footer>Alla Vamsikrishna — Application Tracker · 28 Dec 2026</footer>
 </main>
+<script>
+const STAGES={"Received":["Application Received",25,""],"Under Review":["Under Review",40,""],"Assessment Pending":["Assessment Pending",50,"amber"],"Test Completed":["Test Completed",60,""],"Shortlisted":["Shortlisted",75,""],"Interview":["Interview Scheduled",90,""],"Closed":["Closed-Rejected",100,"red"]};
+const PROCESS=[
+["EY","Campus-hire","26 Nov 2026","—","Mail update ledu","Received"],
+["Qualcomm","2027 Campus Hire Associate Engineer SW","28 Nov 2026","3094023","Assessment invite kosam watch","Received"],
+["Qualcomm","2027 Campus Hire Associate Engineer HW","28 Nov 2026","3094021","Assessment invite kosam watch","Received"],
+["L&T","Engineer Trainee","29 Nov 2026","LNT/ET/1891936","Mail update ledu","Received"],
+["EY","Associate Analyst","8 Dec 2026","—","Thanks-for-applying mail 8 Dec","Received"],
+["Capgemini","Software Engineer","9 Dec 2026","—","Mail update ledu","Received"],
+["EDMO","Software Engineer Intern","11 Dec 2026","—","Mail update ledu","Received"],
+["Sapiens","Off-Campus Hiring Drive","12 Dec 2026","—","Mail update ledu","Received"],
+["Carelon","Associate Software Engineer","13 Dec 2026","JR180452","Mail update ledu","Received"],
+["Salesforce","Summer 2027 Intern Software Engineer","17 Dec 2026","—","Assessment invite kosam watch","Received"],
+["Goldman Sachs","Application received","17 Dec 2026","—","Application received mail","Received"],
+["NTT DATA","Associate Engineer AI services","24 Dec 2026","Chennai · R-151207","Confirmation mail raledu, portal submitted","Received"],
+["Bank of America","Software Engineer Class of 2027","24 Dec 2026","Hyderabad/Chennai · 26045561","Verification mail matrame","Received"],
+["ION Group","Software Developer 2027 LDP","24 Dec 2026","Hyderabad","Confirmation mail 24 Dec evening","Received"],
+["TOMIA","Software Engineer Intern","24 Dec 2026","Bengaluru · JR108244","Mail raledu, portal In Progress","Under Review"],
+["Cornerstone","Associate AI Engineer","24 Dec 2026","Hyderabad · 11998","Confirmation mail raledu","Received"],
+["Hevo Data","Associate SDE Intern","24 Dec 2026","Bengaluru","Mail raledu","Received"],
+["Citi","Services Full Time Analyst 2027","24 Dec 2026","Mumbai · 261009060","Plum invite + reminders 25/26/27 Dec","Assessment Pending"],
+["Amazon","SDE Intern Jan 2027","24 Dec 2026","Bengaluru · 10517894","Confirmation mail 24 Dec evening","Under Review"],
+["HCLTech","Campus-Beginner","24 Dec 2026","Chennai · 35028","Mail raledu","Received"],
+["Target","Apprentice Technology","24 Dec 2026","Bengaluru · R0000483032","Confirmation mail 24 Dec evening","Under Review"],
+["Infosys","Systems Engineer 2027 registration","24 Dec 2026","—","Mail raledu","Received"],
+["PayPal","Cyber Security Engineer Intern","24 Dec 2026","Bengaluru · R0139912","Confirmation mail 24 Dec evening","Under Review"],
+["Thales","Software Intern","25 Dec 2026","Bengaluru · R0347867","Confirmation mail 25 Dec","Received"],
+["Visa","Software Engineering Intern","25 Dec 2026","Bengaluru · REF087685W","Update mail 25 Dec 08:49","Under Review"],
+["Oracle","Software Developer Engineer","25 Dec 2026","Bengaluru · 352946","Confirmation mail 25 Dec","Received"],
+["SkillMe","Software Development Internship (Unstop)","25 Dec 2026","—","Confirmation mail 25 Dec 10:16","Received"],
+["CEDAT NEXUS","AI Intern (Unstop)","25 Dec 2026","—","Confirmation mail 25 Dec","Received"],
+["HRise","AI Product Internship (Unstop)","25 Dec 2026","—","Confirmation mail 25 Dec 10:11","Received"],
+["Wipro","Elite","25 Dec 2026","Bengaluru · 226657","Confirmation mail 25 Dec 12:43","Under Review"],
+["Jio","SDE I","25 Dec 2026","Mumbai · 88011851","Test mail vachindi, test completed 25 Dec night","Test Completed"],
+["Cisco","Software Engineer Webex","26 Dec 2026","Bengaluru · 2034667-1","Confirmation mail inka raledu","Received"],
+["Cisco","Software Engineer","26 Dec 2026","Bengaluru · 2031618-2","Confirmation mail inka raledu","Received"],
+["Proofpoint","AI Research Intern","26 Dec 2026","Hyderabad · R15075","Confirmation mail 26 Dec 14:48","Under Review"],
+["Shopee","Frontend Engineer Intern","26 Dec 2026","Singapore · 138614","Confirmation mail 26 Dec","Received"],
+["Mercedes-Benz Malaysia","Intern IT","26 Dec 2026","Kuala Lumpur · MER0004B53","Confirmation + email verification mail 26 Dec","Received"],
+["Adobe","2027 University Graduate SWE","26 Dec 2026","USA · R172083","Confirmation mail 26 Dec","Received"],
+["Databricks","SWE New Grad 2027","26 Dec 2026","London · P-1609","Confirmation mail 26 Dec","Received"],
+["Cloudflare","SWE Intern 2027","26 Dec 2026","Austin · 8199958","Confirmation mail 26 Dec","Received"],
+["Carousell/Cho Tot","Fullstack Engineer Intern","26 Dec 2026","Vietnam","Application email pampam, reply raledu","Received"],
+["Microsoft","Software Engineer","26 Dec 2026","Hyderabad · 200050103","Confirmation mail 26 Dec","Received"],
+["Microsoft","Software Engineering CoreAI","26 Dec 2026","Redmond","Confirmation mail 26 Dec","Received"],
+["Pramana","Intern Software","27 Dec 2026","Bengaluru · 14191","Confirmation mail inka raledu","Received"],
+["HCLTech","Engineer IT Security","28 Dec 2026","Bengaluru · 109847","Confirmation mail inka raledu","Received"],
+["Cigna/Evernorth","HIH Co-Op/Intern","28 Dec 2026","Hyderabad · 26015537","Portal Application Received, mail watch","Received"]];
+const CLOSED=[
+["Wipro","Developer L1","24 Dec 2026","224242","Rejection mail 25 Dec","Closed"],
+["Wipro","Developer L1","25 Dec 2026","224330","Rejection mail 25 Dec","Closed"],
+["Qubit","Javascript Developer","26 Dec 2026","—","Fee trap — closed 26 Dec","Closed"],
+["Canonical","Graduate SWE","25 Dec 2026","—","Rejection mail 27 Dec","Closed"],
+["InLighnX","AI Agent Intern","26 Dec 2026","—","Fee trap — closed 26 Dec","Closed"]];
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function card(a){const s=STAGES[a[5]];const closed=a[5]==="Closed";return '<article class="card app'+(closed?' closed':'')+'" data-company="'+esc(a[0].toLowerCase())+'"><h3>'+esc(a[0])+'</h3><p class="role">'+esc(a[1])+'</p><dl class="meta"><dt>Applied</dt><dd>'+esc(a[2])+'</dd><dt>Location / Req</dt><dd>'+esc(a[3])+'</dd><dt>Email update</dt><dd>'+esc(a[4])+'</dd></dl><div class="bar"><div class="fill '+s[2]+'" style="width:'+s[1]+'%"></div></div><div class="stage'+(closed?' closed':'')+'"><b>'+s[0]+'</b><span>'+s[1]+'%</span></div></article>'}
+document.getElementById("process").innerHTML=PROCESS.map(card).join("");
+document.getElementById("closed").innerHTML=CLOSED.map(card).join("");
+const search=document.getElementById("search"),count=document.getElementById("count");
+function filter(){const q=search.value.trim().toLowerCase();let n=0;document.querySelectorAll(".app").forEach(c=>{const show=!q||c.dataset.company.includes(q);c.style.display=show?"":"none";if(show)n++});count.textContent=q?n+" application(s) kanipistunnayi":""}
+search.addEventListener("input",filter);
+</script>
 </body>
 </html>
