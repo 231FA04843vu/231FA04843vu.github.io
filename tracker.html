@@ -170,10 +170,10 @@ var counted = ROWS.filter(function(r){return r.counted;});
 var notCounted = ROWS.filter(function(r){return !r.counted;});
 var internships = counted.filter(function(r){return r.kind==="internship";});
 var fullTime = counted.filter(function(r){return r.kind==="full_time";});
-var closed = counted.filter(function(r){return r.progress==="closed";});
+var closedRows = counted.filter(function(r){return r.progress==="closed";});
 document.getElementById("n-total").textContent = counted.length;
-document.getElementById("n-process").textContent = counted.length-closed.length;
-document.getElementById("n-closed").textContent = closed.length;
+document.getElementById("n-process").textContent = counted.length-closedRows.length;
+document.getElementById("n-closed").textContent = closedRows.length;
 document.getElementById("score-sub").textContent =
   "Internships "+internships.length+" · Full-time "+fullTime.length+" · Snapshot "+META.snapshot;
 document.getElementById("tab-internship").textContent = "INTERNSHIPS ("+internships.length+")";
